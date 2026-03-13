@@ -1,6 +1,6 @@
 # BUNRAKU
 
-[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](https://github.com/MushroomFleet/bunraku-tauri)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/MushroomFleet/bunraku-tauri)
 [![Tauri](https://img.shields.io/badge/Tauri-2.x-FFC131.svg?logo=tauri)](https://tauri.app/)
 [![React](https://img.shields.io/badge/React-19.1-61DAFB.svg?logo=react)](https://react.dev/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.180-000000.svg?logo=three.js)](https://threejs.org/)
@@ -15,7 +15,7 @@ Bunraku is a standalone Windows desktop app — no browser, no server hosting, n
 
 The easiest way to get started is the pre-built MSI installer:
 
-1. Download `Bunraku-v1.5.0.zip` from the [Releases](https://github.com/MushroomFleet/bunraku-tauri/releases) page
+1. Download `Bunraku-v2.0.0.zip` from the [Releases](https://github.com/MushroomFleet/bunraku-tauri/releases) page
 2. Extract the ZIP and run the `.msi` installer
 3. Follow the prompts — Bunraku installs to your Programs directory
 4. Launch **Bunraku** from the Start Menu or desktop shortcut
@@ -27,7 +27,7 @@ No additional runtime or framework installation is required. The MSI bundles eve
 - Windows 10/11 (x64)
 - GPU with WebGL 2.0 support
 - 4GB RAM minimum
-- Disk space: ~200MB for the app, plus space for your imported GLB assets
+- Disk space: ~450MB for the app (includes Supertonic 2 neural TTS models), plus space for your imported GLB assets
 
 ## What You Need to Bring
 
@@ -53,9 +53,29 @@ Bunraku ships with no bundled 3D models. You provide your own content:
 - **LLM Providers**: Ollama (local, free) and OpenRouter (cloud, paid)
 - **Streaming Responses**: Real-time token streaming with live display
 - **Emotion Detection**: The AI tags responses with emotions — your avatar reacts with mood-appropriate animations (happy, sad, surprised, confused, angry, sarcastic)
-- **Text-to-Speech**: Browser TTS or DJZ-VibeVoice with synchronized jaw movement via morph targets
+- **Text-to-Speech**: Three providers — Browser SAPI, DJZ-VibeVoice, and Supertonic 2 (on-device neural TTS) — with synchronized jaw movement via morph targets
 - **System Prompts**: Built-in character presets or write your own custom system prompt
 - **Conversation History**: Full transcript persisted across sessions with export/import
+
+### Supertonic 2 — On-Device Neural TTS (v2.0.0)
+
+Bunraku v2.0.0 adds [Supertonic 2](https://huggingface.co/Supertone/supertonic-2), a high-quality neural text-to-speech engine that runs entirely on your machine — no cloud service, no API key, no internet required after initial setup.
+
+**Voice Options:**
+- 10 distinct voices — 5 male (M1–M5) and 5 female (F1–F5)
+- 5 languages — English, Korean, Spanish, Portuguese, French
+
+**Controls:**
+- **Quality Steps** (1–10) — higher values produce clearer speech but take longer to generate
+- **Speed** (0.5x–2.0x) — adjust how fast the voice speaks
+
+**How to enable:**
+1. Open **Settings** (gear icon)
+2. Scroll to **TTS Provider** and select **Supertonic 2**
+3. Models load automatically on first selection (~267MB download, one-time only)
+4. Choose a voice style and language, then start chatting
+
+The MSI installer bundles all models so you can use Supertonic 2 immediately without any download. Speech summaries of long responses use your selected persona/system prompt, so the spoken output stays in character.
 
 ### GLB Manager
 
@@ -116,7 +136,7 @@ From left to right:
 
 | Button | Function |
 |--------|----------|
-| Settings (gear) | LLM provider, API keys, system prompts, TTS, performance |
+| Settings (gear) | LLM provider, API keys, system prompts, TTS provider (Browser/DJZ/Supertonic), performance |
 | Scene Controls (eye) | Scene presets, lighting, camera presets |
 | Formation (people) | Formation layout, avatar count, spacing, sync |
 | GLB Manager (cube) | Import and manage meshes, animations, skins |
@@ -155,7 +175,7 @@ If you use this codebase in your research or project, please cite:
   author = {Drift Johnson},
   year = {2025},
   url = {https://github.com/MushroomFleet/bunraku-tauri},
-  version = {1.5.0}
+  version = {2.0.0}
 }
 ```
 
